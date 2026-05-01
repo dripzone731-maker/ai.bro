@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Bro</title>
+  <meta name="description" content="AI Bro – Your premium AI assistant. Chat, image generation, voice, and more." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🚩</span>
+        <span class="logo-text">AI Bro</span>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn" title="New Chat">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>
+        New Chat
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="chat" onclick="switchTab('chat', this)">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        AI Chat
+      </button>
+      <button class="nav-item" data-tab="image" onclick="switchTab('image', this)">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 16M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Image Generator
+        <span class="badge-free">FREE</span>
+      </button>
+      <button class="nav-item" data-tab="video" onclick="switchTab('video', this)">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.723v6.554a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        Video Generator
+      </button>
+      <button class="nav-item" data-tab="voice" onclick="switchTab('voice', this)">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+        Voice Assistant
+      </button>
+    </nav>
+
+    <div class="sidebar-modes">
+      <div class="modes-label">Assistant Mode</div>
+      <div class="mode-list">
+        <button class="mode-btn active" data-mode="general" onclick="setMode('general', this)">🤖 General AI</button>
+        <button class="mode-btn" data-mode="hinglish" onclick="setMode('hinglish', this)">🇮🇳 Hinglish</button>
+        <button class="mode-btn" data-mode="business" onclick="setMode('business', this)">💼 Business</button>
+        <button class="mode-btn" data-mode="study" onclick="setMode('study', this)">📚 Study Tutor</button>
+        <button class="mode-btn" data-mode="cooking" onclick="setMode('cooking', this)">🍛 Cooking</button>
+      </div>
+    </div>
+
+    <div class="sidebar-history" id="chatHistory">
+      <div class="history-label">Recent Chats</div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No chats yet. Start a conversation!</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-pill">
+        <div class="user-avatar">AB</div>
+        <div class="user-info">
+          <span class="user-name">AI Bro User</span>
+          <span class="user-status">🟢 Online</span>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header" id="mobileHeader">
+    <button class="menu-btn" id="menuBtn">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="mobile-logo">AI Bro 🚩</div>
+    <button class="new-chat-mobile" id="newChatMobile">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
+
+  <!-- SIDEBAR OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="main">
+
+    <!-- ===== CHAT TAB ===== -->
+    <section class="tab-panel active" id="tab-chat">
+      <div class="chat-area" id="chatArea">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-inner">
+            <div class="welcome-logo">🚩</div>
+            <h1 class="welcome-title">Namaste! I'm <em>AI Bro</em></h1>
+            <p class="welcome-sub">Your smart AI assistant — Chat, generate images, speak in Hinglish or English. Kya poochna hai?</p>
+            <div class="welcome-grid">
+              <button class="welcome-card" onclick="usePrompt('Explain quantum computing in simple terms')">
+                <span class="wc-icon">🔬</span>
+                <span class="wc-text">Explain quantum computing simply</span>
+              </button>
+              <button class="welcome-card" onclick="usePrompt('Write a business plan for a chai startup in India')">
+                <span class="wc-icon">💼</span>
+                <span class="wc-text">Business plan for a chai startup</span>
+              </button>
+              <button class="welcome-card" onclick="usePrompt('Mujhe ek motivational quote do Hinglish mein')">
+                <span class="wc-icon">🇮🇳</span>
+                <span class="wc-text">Motivate me in Hinglish!</span>
+              </button>
+              <button class="welcome-card" onclick="usePrompt('Give me the recipe for Dal Makhani with tips')">
+                <span class="wc-icon">🍛</span>
+                <span class="wc-text">Dal Makhani recipe with tips</span>
+              </button>
+              <button class="welcome-card" onclick="usePrompt('Write a Python function to scrape a website')">
+                <span class="wc-icon">💻</span>
+                <span class="wc-text">Write Python web scraper</span>
+              </button>
+              <button class="welcome-card" onclick="usePrompt('What are the top 5 emerging tech trends in 2025?')">
+                <span class="wc-icon">🚀</span>
+                <span class="wc-text">Top tech trends in 2025</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-wrap" id="messagesWrap" style="display:none">
+          <div class="messages" id="messages"></div>
+        </div>
+      </div>
+
+      <!-- INPUT AREA -->
+      <div class="input-zone" id="inputZone">
+        <div class="input-container">
+          <div class="input-box" id="inputBox">
+            <label class="attach-btn" title="Attach file">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+              <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.txt" style="display:none" onchange="handleFile(this)" />
+            </label>
+            <textarea
+              id="userInput"
+              placeholder="Message AI Bro... (Shift+Enter for new line)"
+              rows="1"
+              onkeydown="handleKeydown(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <div class="input-actions-right">
+              <button class="voice-input-btn" id="voiceInputBtn" title="Voice input" onclick="startVoiceInput()">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+              </button>
+              <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled>
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19V5m-7 7l7-7 7 7"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="input-meta">
+            <span class="mode-indicator" id="modeIndicator">🤖 General AI</span>
+            <span class="input-hint">AI Bro can make mistakes. Verify important info.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IMAGE TAB ===== -->
+    <section class="tab-panel" id="tab-image">
+      <div class="studio-header">
+        <h2 class="studio-title">🎨 Image Generator</h2>
+        <p class="studio-sub">Powered by Pollinations AI — <strong>100% free, unlimited</strong>. Describe anything and watch it come to life.</p>
+      </div>
+
+      <div class="img-studio">
+        <div class="img-controls">
+          <div class="control-group">
+            <label class="control-label">Describe your image</label>
+            <textarea class="prompt-area" id="imgPrompt" rows="4" placeholder="e.g. A majestic tiger walking through a misty Indian jungle at golden sunrise, cinematic photography, ultra detailed, 8k..."></textarea>
+          </div>
+          <div class="control-row">
+            <div class="control-group half">
+              <label class="control-label">Style</label>
+              <select class="control-select" id="imgStyle">
+                <option value="">🖼️ Auto</option>
+                <option value=", photorealistic, DSLR, 8k ultra sharp">, Photorealistic 📸</option>
+                <option value=", digital art, concept art, artstation trending">, Digital Art 🎨</option>
+                <option value=", anime style, studio ghibli, vibrant colors">, Anime 🌸</option>
+                <option value=", oil painting, impressionist, museum quality">, Oil Painting 🖌️</option>
+                <option value=", cinematic still, epic lighting, anamorphic">, Cinematic 🎬</option>
+                <option value=", watercolor, soft strokes, artistic">, Watercolor 💧</option>
+                <option value=", pencil sketch, hatching, detailed line art">, Sketch ✏️</option>
+                <option value=", minimalist, flat design, clean vector">, Minimalist 📐</option>
+                <option value=", indian miniature painting, mughal art style">, Indian Art 🏛️</option>
+              </select>
+            </div>
+            <div class="control-group half">
+              <label class="control-label">Aspect Ratio</label>
+              <select class="control-select" id="imgRatio">
+                <option value="1344/768">Landscape 16:9 🖥️</option>
+                <option value="1024/1024">Square 1:1 ⬛</option>
+                <option value="768/1344">Portrait 9:16 📱</option>
+                <option value="1024/768">Classic 4:3 📺</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-group half">
+              <label class="control-label">Number of Images</label>
+              <select class="control-select" id="imgCount">
+                <option value="1">1 Image</option>
+                <option value="2">2 Images</option>
+                <option value="4" selected>4 Images</option>
+              </select>
+            </div>
+            <div class="control-group half">
+              <label class="control-label">Quality</label>
+              <select class="control-select" id="imgQuality">
+                <option value="&enhance=true">Enhanced ✨</option>
+                <option value="&enhance=false">Standard</option>
+              </select>
+            </div>
+          </div>
+          <button class="gen-btn" id="imgGenBtn" onclick="generateImages()">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3l14 9-14 9V3z"/></svg>
+            Generate Images
+          </button>
+          <div class="quick-prompts">
+            <span class="qp-label">Quick ideas:</span>
+            <button class="qp-btn" onclick="setImgPrompt('A majestic Himalayan mountain at golden sunrise, epic wide angle, dramatic clouds, photorealistic')">🏔️ Himalayas</button>
+            <button class="qp-btn" onclick="setImgPrompt('Royal Bengal Tiger in Indian jungle, intense gaze, golden hour, wildlife photography')">🐯 Tiger</button>
+            <button class="qp-btn" onclick="setImgPrompt('Taj Mahal at sunset reflected in water, stunning architecture, golden sky')">🕌 Taj Mahal</button>
+            <button class="qp-btn" onclick="setImgPrompt('Vibrant Diwali festival, colorful lights and lanterns, rangoli, celebration, bokeh')">🪔 Diwali</button>
+            <button class="qp-btn" onclick="setImgPrompt('Futuristic Mumbai skyline 2070, neon lights, flying vehicles, cyberpunk, ultra detailed')">🏙️ Future Mumbai</button>
+            <button class="qp-btn" onclick="setImgPrompt('Indian goddess Durga portrait, divine golden glow, intricate jewelry, mythological art')">👸 Goddess</button>
+            <button class="qp-btn" onclick="setImgPrompt('Cute anime girl in traditional Indian saree, vibrant colors, cherry blossoms background')">🌸 Anime India</button>
+            <button class="qp-btn" onclick="setImgPrompt('A serene Kerala backwaters at dawn, houseboats, misty reflections, peaceful nature')">🛶 Kerala</button>
+          </div>
+        </div>
+
+        <div class="img-output">
+          <div class="img-progress-wrap" id="imgProgressWrap" style="display:none">
+            <div class="img-progress-bar" id="imgProgressBar"></div>
+          </div>
+          <div class="img-placeholder" id="imgPlaceholder">
+            <div class="placeholder-icon">✨</div>
+            <div class="placeholder-text">Your generated images will appear here</div>
+            <div class="placeholder-sub">Free, unlimited, no login required</div>
+          </div>
+          <div class="img-grid" id="imgGrid" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO TAB ===== -->
+    <section class="tab-panel" id="tab-video">
+      <div class="studio-header">
+        <h2 class="studio-title">🎬 Video Generator</h2>
+        <p class="studio-sub">Generate cinematic AI videos from text. Enter your API key from Luma AI, Runway ML, or Kling AI to enable real generation.</p>
+      </div>
+
+      <div class="video-studio">
+        <div class="video-controls">
+          <div class="api-key-section">
+            <div class="api-info-card">
+              <div class="api-info-icon">🔑</div>
+              <div class="api-info-text">
+                <strong>Connect a Video API</strong>
+                <p>Paste your API key to enable real AI video generation. Get free credits from <a href="https://lumalabs.ai" target="_blank" rel="noopener">Luma AI</a>, <a href="https://runwayml.com" target="_blank" rel="noopener">Runway ML</a>, or <a href="https://kling.kuaishou.com" target="_blank" rel="noopener">Kling AI</a>.</p>
+              </div>
+            </div>
+            <div class="control-row" style="margin-top:14px">
+              <div class="control-group half">
+                <label class="control-label">API Provider</label>
+                <select class="control-select" id="videoProvider">
+                  <option value="luma">Luma AI (Dream Machine)</option>
+                  <option value="runway">Runway ML (Gen-3)</option>
+                  <option value="kling">Kling AI</option>
+                </select>
+              </div>
+              <div class="control-group half">
+                <label class="control-label">API Key</label>
+                <input type="password" class="control-input" id="videoApiKey" placeholder="Paste your API key here..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-top:18px">
+            <label class="control-label">Video Description</label>
+            <textarea class="prompt-area" id="videoPrompt" rows="4" placeholder="e.g. A majestic tiger walking through misty jungle at sunrise, slow motion cinematic, golden light rays, smooth camera movement..."></textarea>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group half">
+              <label class="control-label">Duration</label>
+              <select class="control-select" id="videoDuration">
+                <option value="5">5 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="60">60 seconds</option>
+              </select>
+            </div>
+            <div class="control-group half">
+              <label class="control-label">Style</label>
+              <select class="control-select" id="videoStyle">
+                <option>🎬 Cinematic</option>
+                <option>✏️ Animated</option>
+                <option>📸 Realistic</option>
+                <option>🌸 Anime</option>
+                <option>🎨 Artistic</option>
+                <option>🏛️ Epic Fantasy</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="gen-btn pink-btn" id="videoGenBtn" onclick="generateVideo()">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.723v6.554a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+            Generate Video
+          </button>
+
+          <div class="video-quick-prompts">
+            <span class="qp-label">Prompt ideas:</span>
+            <button class="qp-btn" onclick="setVideoPrompt('Slow cinematic zoom into a tiger walking through misty jungle, golden light rays, peaceful atmosphere')">🐯 Tiger in jungle</button>
+            <button class="qp-btn" onclick="setVideoPrompt('Taj Mahal at sunrise with birds flying, cinematic drone shot, misty morning, beautiful India')">🕌 Taj Mahal drone</button>
+            <button class="qp-btn" onclick="setVideoPrompt('Indian street market at dusk, colorful stalls, people walking, spices and lights, vibrant atmosphere')">🏪 Street market</button>
+            <button class="qp-btn" onclick="setVideoPrompt('Ocean waves crashing on a rocky shore at sunset, slow motion, dramatic colors, peaceful')">🌊 Ocean waves</button>
+          </div>
+        </div>
+
+        <div class="video-output">
+          <div class="video-preview" id="videoPreview">
+            <div class="video-placeholder" id="videoPlaceholder">
+              <div class="placeholder-icon">🎬</div>
+              <div class="placeholder-text">Your AI video will appear here</div>
+              <div class="placeholder-sub">Add your API key above and click Generate</div>
+            </div>
+            <div class="video-generating" id="videoGenerating" style="display:none">
+              <div class="gen-spinner"></div>
+              <div class="gen-stage" id="genStage">Initializing...</div>
+              <div class="gen-progress-wrap"><div class="gen-progress-bar" id="genProgressBar"></div></div>
+            </div>
+            <video id="videoResult" controls style="display:none; width:100%; border-radius:12px;"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VOICE TAB ===== -->
+    <section class="tab-panel" id="tab-voice">
+      <div class="voice-center">
+        <div class="voice-card">
+          <div class="voice-icon-wrap" id="voiceIconWrap">
+            <div class="voice-ring-outer"></div>
+            <div class="voice-ring-inner"></div>
+            <button class="voice-main-btn" id="voiceMainBtn" onclick="toggleVoice()">
+              <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+            </button>
+          </div>
+          <h2 class="voice-title" id="voiceTitle">Tap to Speak</h2>
+          <p class="voice-sub" id="voiceSub">AI Bro is ready to listen. Speak in Hindi, Hinglish, or English.</p>
+          <div class="voice-transcript" id="voiceTranscript" style="display:none">
+            <div class="transcript-label">You said:</div>
+            <div class="transcript-text" id="transcriptText"></div>
+          </div>
+          <div class="voice-response" id="voiceResponse" style="display:none">
+            <div class="response-label">AI Bro says:</div>
+            <div class="response-text" id="responseText"></div>
+            <button class="speak-again-btn" onclick="speakResponse()">🔊 Play again</button>
+          </div>
+          <div class="voice-lang-row">
+            <span class="vlang">English</span>
+            <span class="vlang active">Hinglish</span>
+            <span class="vlang">हिंदी</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/imageGen.js"></script>
+  <script src="js/videoGen.js"></script>
+  <script src="js/voice.js"></script>
+</body>
+</html>
